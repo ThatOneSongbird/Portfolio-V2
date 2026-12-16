@@ -1,5 +1,6 @@
 <!-- Logic Section -->
 <script>
+  import { menuLinks } from '../data/links.js';
   let menuOverlay;
 
   function openMenu() {
@@ -24,25 +25,18 @@
 <!-- Dialog Section -->
 <dialog bind:this={menuOverlay} onclick={handleBackdropClick}>
   <nav>
-    <a href="/">Main Menu</a>
-    <a href="/about">About Me</a>
-    <a href="/projects">Projects</a>
-    <details>
-        <summary>Contact</summary>
-        <a href="https://www.linkedin.com/in/ian-johnson-b55a67382" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://github.com/ThatOneSongbird" target="_blank" rel="noopener noreferrer">Github</a>
-        <a href="n/a">Email</a>
-    </details>
-    <a href="/dossier">Dossier</a>
+    {#each menuLinks as link}
+      <a class="menu-option" href={link.href}>{link.label}</a>
+    {/each}
   </nav>
-  <button class="close-button" onclick={closeMenu}>Close</button>
+  <button class="menu-option close-button" onclick={closeMenu}>Close</button>
 </dialog>
 
 <!-- Style Section-->
  <style>
     dialog {
-        text-align: center;
-        background: #f4d6e2;
+        background: var(--color-surface);
+        color: var(--color-text);
         border: 3px solid var(--color-line);
         border-radius: 0.75rem;
         
@@ -57,7 +51,7 @@
         align-items: center;
     }
     .close-button {
-      margin-top: 2rem;
+      margin-top: 1rem;
     }
     .menu-button {
       position: fixed;

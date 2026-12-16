@@ -9,7 +9,7 @@ const isHome = Astro.url.pathname === "/";
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
@@ -46,4 +46,24 @@ const isHome = Astro.url.pathname === "/";
   button {
     font: inherit;
   }
+
+  .menu-option {
+    display: block;
+    width: 16rem;
+    padding: 0.4rem 0.75rem;
+    color: var(--color-text);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .menu-option:hover,
+  .menu-option:focus-visible {
+    background: color-mix(in srgb, var(--color-accent) 30%, transparent);
+  }
+
 </style>
