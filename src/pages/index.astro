@@ -34,13 +34,103 @@ import { menuLinks, socialLinks } from '../data/links.js';
 </Layout>
 
 <style>
+  .title-screen {
+    display: grid;
+    min-height: 100dvh;
+    position: relative;
+  }
+
   .d20,
   .main-menu {
     grid-area: 1 / 1;
   }
+
+  .d20 {
+    width: min(80vw, 30rem);
+    aspect-ratio: 1;
+    place-self: center;
+    background: var(--color-surface);  /* placeholder */
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
   .main-menu {
-    background: rgb(34 4 58 / 0.6);
+    z-index: 1;
+    align-self: center;
+    margin: 1.5rem;
+    padding: 2rem;
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, var(--color-background) 60%, transparent);
     backdrop-filter: blur(8px);
+  }
+
+  .main-menu ul{
+    list-style: none;
+    padding: 0;
+  }
+
+  .main-menu h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    margin: 0;
+  }
+
+  .main-menu p {
+    margin: 0.25rem 0 0;
+    color: var(--color-accent);
+  }
+
+  .main-menu nav a {
+    display:block;
+    width: 16rem;
+    padding: 0.4rem 0.75rem;
+    color: var(--color-text);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .main-menu nav a:hover,
+  .main-menu nav a:focus-visible {
+    background: color-mix(in srgb, var(--color-accent) 30%, transparent);
+  }
+
+
+  .social-links{
+    position: absolute;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+@media (min-width: 768px) {
+  .title-screen {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .main-menu {
+    grid-area: 1 / 1;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 4rem;
+    background: none;
+    backdrop-filter: none;
+  }
+
+  .main-menu nav {
+    margin-top: auto;
+    margin-bottom: auto;
+  }
+
+  .d20 {
+    grid-area: 1 / 2;
+    opacity: 1;
+  }
 }
 </style>
 
