@@ -39,7 +39,7 @@
         color: var(--color-text);
         border: 3px solid var(--color-line);
         border-radius: 0.75rem;
-        
+        margin: auto auto var(--space-page) var(--space-page);
     }
     dialog::backdrop {
       background: rgb(0 0 0 / 0.7);

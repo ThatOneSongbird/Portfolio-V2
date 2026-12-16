@@ -28,6 +28,13 @@ const isHome = Astro.url.pathname === "/";
     --color-line: #7b357f;
     --color-accent: #c574b1;
     --color-text: #f4d6e2;
+    --space-page: 1.5rem;
+  }
+  
+  @media (min-width: 768px) {
+    :root {
+      --space-page: 4rem;
+    }
   }
 
   html,
