@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ProjectCard from '../components/ProjectCard.svelte';
+
 const projects = [
     {
         title: "Dayelis",
@@ -45,32 +47,36 @@ const projects = [
 ---
 
 <Layout title="Projects">
-    <main>
-        <h1>Projects</h1>
+  <main>
+    <h1>Projects</h1>
 
-        {projects.map((project) => (
-            <article>
-                {project.icon && <img src={project.icon} alt="" />}
-                <h2>
-                    {project.site
-                    ? <a href={project.site}>{project.title}</a>
-                    : project.title}
-                </h2>
-                <p>{project.summary}</p>
-                    <dl>
-                    <dt>Purpose</dt>
-                    <dd>{project.purpose}</dd>
-                    <dt>Stack</dt>
-                    <dd>
-                        <ul>
-                        {project.stack.map((tech) => <li>{tech}</li>)}
-                        </ul>
-                    </dd>
-                    <dt>Status</dt>
-                    <dd>{project.status}</dd>
-                    </dl>
-                {project.github && <a href={project.github}>GitHub</a>}
-            </article>
-        ))}
-    </main>
+    <ul class="card-row">
+      {projects.map((project, index) => (
+        <ProjectCard client:load project={project} number={index + 1}  />
+      ))}
+      <li class="card card-placeholder">
+        <p>More to come soon...</p>
+      </li>
+    </ul>
+  </main>
 </Layout>
+
+<style>
+	.card-row {
+			display: flex;
+			gap: 2rem;
+			overflow-x: auto;
+			scroll-snap-type: x mandatory;
+			margin: 0;
+			padding: 3rem var(--space-page);
+			list-style: none;
+	}
+
+	main {
+  	padding-top: var(--space-page);
+	}
+
+	h1 {
+  	padding-inline: var(--space-page);
+	}
+</style>
