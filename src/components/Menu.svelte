@@ -17,9 +17,12 @@
 </script>
 
 <!-- Button Section -->
-<button class="menu-button" onclick={openMenu} aria-label="Open menu">
-  <span></span>
-  <span></span>
+<button class="menu-button" onclick={openMenu} aria-haspopup="dialog">
+  <span class="pause-icon" aria-hidden="true">
+    <span></span>
+    <span></span>
+  </span>
+  Menu
 </button>
 
 <!-- Dialog Section -->
@@ -57,12 +60,35 @@
       position: fixed;
       top: 1.5rem;
       right: 1.5rem;
-      z-index:10;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.4rem 1rem;
+      background: color-mix(in srgb, var(--color-surface) 50%, transparent);
+      border: 1px solid var(--color-line);
+      border-radius: 999px;
+      color: var(--color-text);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
     }
-    .menu-button span{
-      display: block;
-      width: 2rem;
-      height: 2px;
-      background: whitesmoke;
+
+    .menu-button:hover,
+    .menu-button:focus-visible {
+      background: var(--color-highlight);
+    }
+
+    .pause-icon {
+      display: flex;
+      gap: 3px;
+    }
+
+    .pause-icon span {
+      width: 3px;
+      height: 0.9rem;
+      background: currentColor;
+      border-radius: 1px;
     }
  </style>

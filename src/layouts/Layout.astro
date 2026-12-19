@@ -29,6 +29,13 @@ const isHome = Astro.url.pathname === "/";
     --color-accent: #c574b1;
     --color-text: #f4d6e2;
     --space-page: 1.5rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.25rem;
+    --text-xl: 1.563rem;
+    --text-2xl: 1.953rem;
+    --text-3xl: 2.441rem;
+    --text-4xl: 3.052rem;
   }
   
   @media (min-width: 768px) {
@@ -57,7 +64,8 @@ const isHome = Astro.url.pathname === "/";
 
   .menu-option {
     display: block;
-    width: 16rem;
+    font-size: var(--text-xl);
+    width: 12em;
     padding: 0.4rem 0.75rem;
     color: var(--color-text);
     text-decoration: none;

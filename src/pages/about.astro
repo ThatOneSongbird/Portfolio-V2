@@ -3,9 +3,17 @@ import Layout from '../layouts/Layout.astro';
 ---
 <Layout title="About Me">
     <div class="about-layout">
+
         <header>
             <h1>About Me</h1>
-            <dl>
+            <blockquote>
+                <p>"In the same way that your heart feels and your mind thinks, you are the instrument by which the universe cares."</p>
+                <cite>Brennan Lee Mulligan</cite>
+            </blockquote>
+        </header>
+
+        <div class="about-grid">
+            <dl class="character-sheet">
                 <dt>Class</dt>
                 <dd>Software Developer</dd>
                 <dt>Level</dt>
@@ -13,16 +21,13 @@ import Layout from '../layouts/Layout.astro';
                 <dt>Description</dt>
                 <dd>Developing software with creativity and purpose.</dd>
             </dl>
-            
-        </header>
-        <main>
-            <p>I'm a software developer who builds with purpose. I love making things that are interactive and memorable, whether it's a tool that makes someone's day easier, or a game that gives them something to look forward to. Even in the age of AI development, I think the ideas still have to come from people, so I treat creativity as a core value of good engineering.</p>
-            <p>I'm a senior at the University of Texas at Arlington pursuing a bachelor's in Computer Science in the College of Engineering. I am currently helping develop a cross-disciplinary game between with different students across the university. I built and maintain a Discord bot that my TTRPG group uses for organization and communication, and has different functions to enable our game and activities. I also built a Flask version of this portfolio to teach me web development before diving into JavaScript.</p>
-            <blockquote>
-                <p>"In the same way that your heart feels and your mind thinks, you are the instrument by which the universe cares."</p>
-                <cite>Brennan Lee Mulligan</cite>
-            </blockquote>
-        </main>
+
+            <div class="bio">
+                <p>I'm a software developer who builds with purpose. I love making things that are interactive and memorable, whether it's a tool that makes someone's day easier, or a game that gives them something to look forward to. Even in the age of AI development, I think the ideas still have to come from people, so I treat creativity as a core value of good engineering.</p>
+                <p>I'm a senior at the <u><strong>University of Texas at Arlington</strong></u> pursuing a bachelor's in <u><strong>Computer Science</strong></u> in the College of Engineering. I am currently helping develop a cross-disciplinary game between with different students across the university. I built and maintain <u><strong> Dayelis</strong></u>, a Discord bot that my TTRPG group uses for organization and communication, and has different functions to enable our game and activities. I also built a Flask version of this portfolio to teach me web development before diving into JavaScript.</p>
+            </div>
+        </div>
+
     </div>
 </Layout>
 
@@ -31,5 +36,56 @@ import Layout from '../layouts/Layout.astro';
         max-width: 70rem;
         margin: 0 auto;
         padding: 6rem 1.5rem;
+    }
+
+    .about-grid {
+        font-size: var(--text-lg);
+        padding: 2.5rem;
+        background: color-mix(in srgb, var(--color-surface) 50%, transparent);
+        border: 1px solid var(--color-line);
+        border-radius: 0.75rem;
+    }
+
+    blockquote {
+        margin: 2rem 0 3rem;
+        max-width: 84ch;
+        font-size: var(--text-xl);
+        line-height: 1.4;
+    }
+
+    blockquote p {
+        margin: 0;
+    }
+
+    cite {
+        display: block;
+        margin-top: 0.75rem;
+        font-size: var(--text-sm);
+        color: var(--color-accent);
+    }
+
+    .about-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        font-size: var(--text-lg);
+    }
+
+    .character-sheet dt {
+        color: var(--color-accent);
+    }
+
+    .character-sheet dd {
+        margin: 0.25rem 0 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+        .about-grid {
+            grid-template-columns: 1fr 2fr;
+        }
+    }
+
+    .bio p {
+        max-width: 65ch;
     }
 </style>
