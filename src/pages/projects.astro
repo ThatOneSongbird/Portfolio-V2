@@ -54,9 +54,7 @@ const projects = [
       {projects.map((project, index) => (
         <ProjectCard client:load project={project} number={index + 1}  />
       ))}
-      <li class="card card-placeholder">
-        <p>More to come soon...</p>
-      </li>
+      <ProjectCard client:load final project={{ title: "More to come soon..." }} />
     </ul>
   </main>
 </Layout>

@@ -2,7 +2,7 @@
 <script>
   import { tick } from 'svelte';
 
-  let { project, number } = $props();
+let { project, number, final = false } = $props();
 
 	const numerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 	let numeral = $derived(numerals[number - 1]);
@@ -58,7 +58,12 @@
     style:--tilt-y="{tiltY}deg"
   >
     <div class="card-inner">
-
+      {#if final}
+        <div class="card-face card-front card-final">
+          <p class="numeral" aria-hidden="true">∞</p>
+          <h2>{project.title}</h2>
+        </div>
+      {:else}
       <!-- Front Face -->
 			<div class="card-face card-front" inert={flipped}>
 				<button
@@ -93,7 +98,7 @@
           <a href={href} target="_blank" rel="noopener noreferrer">View project ↗</a>
         {/if}
       </div>
-
+      {/if}
     </div>
   </div>
 </li>
@@ -151,6 +156,7 @@
 		justify-content: center;
 		text-align: center;
 	}
+
   .card-back {
     transform: rotateY(180deg);
   }
@@ -165,6 +171,11 @@
   	border-top: 1px solid var(--color-line);
   	padding-top: 0.75rem;
 	}
+
+  .card-final {
+    border-style: var(--color-accent);
+    background: color-mix(in srgb, var(--color-surface) 50%, transparent);
+  }
 
   .status {
     color: var(--color-accent);
