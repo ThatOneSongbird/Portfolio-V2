@@ -1,0 +1,68 @@
+<canvas class="d20-canvas" aria-hidden="true"></canvas>
+
+<script>
+  import * as THREE from 'three';
+
+  const canvas = document.querySelector<HTMLCanvasElement>('.d20-canvas');
+	if (!canvas) {
+		throw new Error('D20 canvas not found');
+	}
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+  camera.position.z = 2.6;
+
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+
+  const accent = getComputedStyle(document.documentElement)
+  .getPropertyValue('--color-accent')
+  .trim();
+
+	const geometry = new THREE.IcosahedronGeometry(1);
+	const edges = new THREE.EdgesGeometry(geometry);
+	const material = new THREE.LineBasicMaterial({ color: accent });
+	const d20 = new THREE.LineSegments(edges, material);
+	scene.add(d20);
+
+	const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	d20.rotation.x = 0.4;
+	d20.rotation.y = 0.6;
+
+	function animate(time: number) {
+		d20.rotation.x = 0.4 + time * 0.0001;
+		d20.rotation.y = 0.6 + time * 0.00015;
+		renderer.render(scene, camera);
+		requestAnimationFrame(animate);
+	}
+
+	if (prefersReducedMotion) {
+		renderer.render(scene, camera);
+	} else {
+		requestAnimationFrame(animate);
+	}
+
+	const resizeObserver = new ResizeObserver(() => {
+		const width = canvas.clientWidth;
+		const height = canvas.clientHeight;
+
+		renderer.setSize(width, height, false);
+		camera.aspect = width / height;
+		camera.updateProjectionMatrix();
+
+		if (prefersReducedMotion) {
+			renderer.render(scene, camera);
+		}
+	});
+
+	resizeObserver.observe(canvas);
+</script>
+
+<style>
+  .d20-canvas {
+    display: block;
+    width: min(100%, 75dvh);
+    aspect-ratio: 1;
+  }
+</style>

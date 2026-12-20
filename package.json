@@ -16,9 +16,13 @@
     "@fontsource/caudex": "^5.3.0",
     "astro": "^7.3.5",
     "svelte": "^5.57.1",
+    "three": "^0.187.0",
     "typescript": "^6.0.3"
   },
   "allowScripts": {
     "esbuild": true
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0"
   }
 }
