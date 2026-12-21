@@ -173,7 +173,7 @@ let { project, number, final = false } = $props();
 	}
 
   .card-final {
-    border-style: var(--color-accent);
+    border-style: dashed;
     background: color-mix(in srgb, var(--color-surface) 50%, transparent);
   }
 

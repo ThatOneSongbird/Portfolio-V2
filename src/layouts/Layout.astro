@@ -26,9 +26,14 @@ const isHome = Astro.url.pathname === "/";
     --color-background: #22043a;
     --color-surface: #480d50;
     --color-line: #7b357f;
-    --color-accent: #c574b1;
+    --color-accent: #d9a84e;
     --color-text: #f4d6e2;
     --color-highlight: color-mix(in srgb, var(--color-accent) 30%, transparent);
+    --color-glow: #c574b1;
+    --color-lamp: #e09a4a;
+    --color-parchment: #e9d8b6;
+    --color-ink: #2a1030;
+    --color-burgundy: #7a2438;
     --menu-size: clamp(var(--text-lg), 0.9rem + 1vw, 2.5rem);
     --space-page: 1.5rem;
     --text-sm: 0.875rem;
@@ -55,7 +60,7 @@ const isHome = Astro.url.pathname === "/";
 
   body {
     font-family: 'Caudex', serif;
-    background: var(--color-background);
+    background: url('../assets/velvet.svg'), var(--color-background);
     color: var(--color-text);
     line-height: 1.6;
   }
