@@ -23,19 +23,23 @@ const isHome = Astro.url.pathname === "/";
 
 <style is:global>
   :root {
+    /*page/panel colors*/
     --color-background: #22043a;
     --color-surface: #480d50;
     --color-line: #7b357f;
-    --color-accent: #d9a84e;
     --color-text: #f4d6e2;
+    /*gold/light color*/
+    --color-accent: #d9a84e;
     --color-highlight: color-mix(in srgb, var(--color-accent) 30%, transparent);
-    --color-glow: #c574b1;
     --color-lamp: #e09a4a;
+    /*cards*/
     --color-parchment: #e9d8b6;
     --color-ink: #2a1030;
     --color-burgundy: #7a2438;
+    /*sizing*/
     --menu-size: clamp(var(--text-lg), 0.9rem + 1vw, 2.5rem);
     --space-page: 1.5rem;
+    /*type scale for text*/
     --text-sm: 0.875rem;
     --text-base: 1rem;
     --text-lg: 1.25rem;
