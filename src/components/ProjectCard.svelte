@@ -146,9 +146,22 @@ let { project, number, final = false } = $props();
     flex-direction: column;
     gap: 0.75rem;
     padding: 1.5rem;
-    background: var(--color-surface);
+    background: radial-gradient(circle, var(--color-parchment) 55%, #d3b988);
     border: 1px solid var(--color-line);
     border-radius: 0.75rem;
+    --color-text: var(--color-ink);
+    --color-accent: var(--color-burgundy);
+    --color-line: #b08d57;
+    color: var(--color-text);
+  }
+
+  .card-face::before {
+    content: '';
+    position: absolute;
+    inset: 0.5rem;
+    border: 2px solid #d9a84e;
+    border-radius: 0.4rem;
+    pointer-events: none;
   }
 
 	.card-front {
@@ -173,8 +186,9 @@ let { project, number, final = false } = $props();
 	}
 
   .card-final {
-    border-style: dashed;
-    background: color-mix(in srgb, var(--color-surface) 50%, transparent);
+    --color-text: var(--color-parchment);
+    --color-accent: var(--color-parchment);
+    background: var(--color-burgundy)
   }
 
   .status {
